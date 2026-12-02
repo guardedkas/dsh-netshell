@@ -7,7 +7,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/xgone/dsh-netshell?label=license" alt="MIT license" /></a>
 </p>
 
-<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <strong>Español</strong> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a> · <a href="README.pt.md">Português</a></p>
+<p align="center"><a href="README.zh.md">中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <strong>Español</strong> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.md">Русский</a> · <a href="README.pt.md">Português</a></p>
 
 <p align="center">
   <img src="assets/social-preview.png" alt="DSH-NetShell — Guarded remote SSH terminal" width="720" />
@@ -97,7 +97,7 @@ Las claves de host SSH se guardan en el archivo privado del plugin `$DSH_HOME/ne
 
 ## Documentación
 
-- [中文 README](README.md) · [English README](README.en.md) · [日本語 README](README.ja.md) · [Français README](README.fr.md) · [Deutsch README](README.de.md) · [Русский README](README.ru.md) · [Português README](README.pt.md)
+- [中文 README](README.zh.md) · [English README](README.en.md) · [日本語 README](README.ja.md) · [Français README](README.fr.md) · [Deutsch README](README.de.md) · [Русский README](README.md) · [Português README](README.pt.md)
 - [Actualizaciones](UPDATES.md) · [中文](UPDATES.zh.md)
 - [Notas técnicas](TECHNICAL.md) · [中文](TECHNICAL.zh.md)
 - [Guía de carga dinámica](DYNAMIC.md) · [中文](DYNAMIC.zh.md)

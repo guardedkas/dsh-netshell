@@ -158,13 +158,13 @@ const subprocess = {
   },
 }
 
-// userQuestions 桩:验证插件的调用形态并按 mode 决定回答/拒绝
+// userQuestions 桩:验证插件的调用形态并按 mode 决定回答/Отклонить
 const AGENT = { id: 'a1', name: 'root' }
 const AGENT2 = { id: 'a2', name: 'second-session' }
 const fakeUQ = {
   mode: 'answer', // 'answer' | 'no-provider' | 'aborted'
-  answer: ['执行一次'],
-  connectionAnswer: '允许本次连接',
+  answer: ['Выполнить один раз'],
+  connectionAnswer: 'Разрешить это подключение',
   holdConnection: false,
   releaseConnection: null,
   custom: undefined,
@@ -202,8 +202,8 @@ const hostCtx = {
   get(name) { return name === 'userQuestions' ? fakeUQ : undefined },
 }
 host.apply(hostCtx, { enabled: true, routePath: '/netshell/rpc' })
-ok(registeredTools.netshell_run.description.includes('本地终端命令')
-  && registeredTools.netshell_run.description.includes('不要使用本插件执行'), '工具声明本地终端命令不得通过插件执行')
+ok(registeredTools.netshell_run.description.includes('Для локальных команд')
+  && registeredTools.netshell_run.description.includes('этот плагин не нужен'), '工具声明Для локальных команд不得通过插件执行')
 const savedAuth = record.payload.servers[0].auth
 const savedLevel = record.payload.servers[0].level
 delete record.payload.servers[0].auth
@@ -227,8 +227,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 // ── A0. 首次模型建连必须先确认,确认前不得启动 SSH ──
 fakeUQ.mode = 'answer'
-fakeUQ.answer = ['执行一次']
-fakeUQ.connectionAnswer = '允许本次连接'
+fakeUQ.answer = ['Выполнить один раз']
+fakeUQ.connectionAnswer = 'Разрешить это подключение'
 fakeUQ.holdConnection = true
 const beforeFirstConnect = spawnTerminalCalls
 const firstRun = run({ command: 'echo first' })
@@ -239,7 +239,7 @@ ok(fakeUQ.requests.some((x) => x.questions[0].id === 'netshell-connect'), 'A0: �
 ok(spawnTerminalCalls === beforeFirstConnect, 'A0: 用户确认前没有启动 SSH')
 ok(fakeUQ.askCalls === 1, 'A0: 并发模型调用共享同一条连接确认')
 ok(fakeUQ.requests.at(-1).agent === AGENT, 'A0: 连接确认原样透传 live agent')
-fakeUQ.releaseConnection('允许本次连接')
+fakeUQ.releaseConnection('Разрешить это подключение')
 let r = await firstRun
 const concurrentResult = await concurrentRun
 ok(r.ok === true && String(r.output).includes('ok-output'), 'A0: 允许连接后才执行远程命令')
@@ -269,7 +269,7 @@ ok(rootShell.writes.slice(rootWritesBefore).join('').includes('whoami\r') && !ot
 const busyRun = run({ command: 'sleep 60', timeoutMs: 5000 })
 await sleep(10)
 const rejectedInput = await rpc('netshell.input', { id: rootSession.id, data: 'echo interleaved\r' })
-ok(String(rejectedInput.error || '').includes('AI 正在当前终端执行命令'), 'A0b: AI 执行期间拒绝人工写入命令')
+ok(String(rejectedInput.error || '').includes('ИИ выполняет команду в текущем терминале'), 'A0b: AI 执行期间Отклонить人工写入命令')
 const interruptResult = await rpc('netshell.input', { id: rootSession.id, data: '\u0003' })
 const busyResult = await busyRun
 ok(interruptResult.ok === true && busyResult.action === 'interrupted', 'A0b: Ctrl+C 中断共享 PTY 命令并恢复提示符')
@@ -281,8 +281,8 @@ const req = fakeUQ.lastRequest
 ok(req && req.agent === AGENT, 'A1: agent 为 exec.agent 原样透传(全等)')
 ok(req && req.questions.length === 1 && req.questions[0].question.includes(CMD), 'A1: 问题文本包含命令')
 ok(req && req.questions[0].options.length === 3
-  && req.questions[0].options.map((o) => o.label).join('|') === '执行一次|永久放行该命令|拒绝', 'A1: 三个选项标签正确')
-ok(r.ok === true && r.blocked === false && String(r.output).includes('ok-output'), 'A1: 「执行一次」→ 执行并回传输出')
+  && req.questions[0].options.map((o) => o.label).join('|') === 'Выполнить один раз|Всегда разрешать эту команду|Отклонить', 'A1: 三个选项标签正确')
+ok(r.ok === true && r.blocked === false && String(r.output).includes('ok-output'), 'A1: 「Выполнить один раз」→ 执行并回传输出')
 ok(r.action === 'allow' && !('confirmToken' in r), 'A1: 主路径不签发令牌')
 
 // ── A1b. 第二个模型会话复用 SSH,但必须独立确认 ──
@@ -296,16 +296,16 @@ ok(spawnTerminalCalls === secondAgentSpawnBefore, 'A1b: 第二个 Agent 复用�
 ok(r.ok === true && String(r.output).includes('ok-output'), 'A1b: 第二个 Agent 确认后执行成功')
 
 // ── A2. 永久放行 ──
-fakeUQ.answer = ['永久放行该命令']
+fakeUQ.answer = ['Всегда разрешать эту команду']
 r = await run({ command: 'reboot now' })
-ok(r.ok === true && r.blocked === false, 'A2: 「永久放行该命令」→ 执行成功')
+ok(r.ok === true && r.blocked === false, 'A2: 「Всегда разрешать эту команду」→ 执行成功')
 const rules = record.payload.servers[0].rules
 ok(rules.some((x) => x.pattern === 'reboot now' && x.action === 'allow'), 'A2: 规则表已写入 allow 规则')
 
-// ── A3. 拒绝 / 自定义文本 → 安全默认拒绝 ──
-fakeUQ.answer = ['拒绝']
+// ── A3. Отклонить / 自定义文本 → 安全默认Отклонить ──
+fakeUQ.answer = ['Отклонить']
 r = await run({ command: 'halt now' })
-ok(r.ok === false && r.blocked === true && r.action === 'deny', 'A3: 「拒绝」→ deny')
+ok(r.ok === false && r.blocked === true && r.action === 'deny', 'A3: 「Отклонить」→ deny')
 fakeUQ.answer = []
 fakeUQ.custom = '其实我想说别的'
 r = await run({ command: 'poweroff now' })
@@ -313,7 +313,7 @@ ok(r.ok === false && r.blocked === true && r.action === 'deny', 'A3: 自定义�
 fakeUQ.custom = undefined
 
 // ── A4. choice 参数被忽略(伪造 choice 无法放行) ──
-fakeUQ.answer = ['拒绝']
+fakeUQ.answer = ['Отклонить']
 r = await run({ command: 'init 0', choice: 'allow' })
 ok(r.ok === false && r.blocked === true && r.action === 'deny', 'A4: 模型伪造 choice=allow 无效(授权只认真人答案)')
 
@@ -335,13 +335,13 @@ ok(!!pendSession, 'B: 会话已挂起(面板横幅数据源)')
 
 // ── B1. 未裁决:携令牌重跑 → blocked 尚未裁决,令牌保留 ──
 r = await run({ command: CMD, confirmToken: tokB })
-ok(r.ok === false && r.blocked === true && String(r.message).includes('尚未'), 'B1: 未裁决 → blocked 尚未裁决')
+ok(r.ok === false && r.blocked === true && String(r.message).includes('принял решение'), 'B1: 未裁决 → blocked 尚未裁决')
 r = await run({ command: CMD, confirmToken: tokB })
 ok(r.blocked === true && r.confirmToken === tokB, 'B1: 未裁决不消耗令牌(可重试)')
 
 // ── B6. 挂起期间再次 ask → 已有待确认,不覆盖 ──
 r = await run({ command: 'docker system prune -a' }) // 命中内置 ask(非 deny)
-ok(r.ok === false && !r.confirmToken && String(r.message).includes('已有'), 'B6: 同会话第二条 ask 被拒,不覆盖挂起')
+ok(r.ok === false && !r.confirmToken && String(r.message).includes('уже есть'), 'B6: 同会话第二条 ask 被拒,不覆盖挂起')
 
 // ── B2. 面板裁决 allow → 携令牌兑现;令牌一次性 ──
 const pidB = pendSession.pending
@@ -350,7 +350,7 @@ ok(dec.ok === true, 'B2: 面板 decide(allow) 成功')
 r = await run({ command: CMD, confirmToken: tokB })
 ok(r.ok === true && r.blocked === false && String(r.output).includes('ok-output'), 'B2: 面板 allow → 携令牌兑现执行')
 r = await run({ command: CMD, confirmToken: tokB })
-ok(r.ok === false && r.blocked === true && String(r.rule).includes('令牌'), 'B2: 已用令牌复用 → 拒绝')
+ok(r.ok === false && r.blocked === true && String(r.rule).includes('токен'), 'B2: 已用令牌复用 → Отклонить')
 
 // ── B2c. 面板已裁决但模型漏带令牌重跑 → (服务器,命令) 匹配直接兑现 ──
 r = await run({ command: CMD }) // 新挂起
@@ -364,7 +364,7 @@ r = await run({ command: CMD })
 const pendD = (await sessionsList()).find((s) => s.pending)
 await rpc('netshell.decide', { id: pendD.id, pendingId: pendD.pending, action: 'deny' })
 r = await run({ command: CMD })
-ok(r.ok === false && r.blocked === true && r.action === 'deny', 'B3: 面板 deny → 拒绝(带不带令牌一致)')
+ok(r.ok === false && r.blocked === true && r.action === 'deny', 'B3: 面板 deny → Отклонить(带不带令牌一致)')
 
 // ── B4. 面板裁决 always → 规则写入,后续放行 ──
 r = await run({ command: 'crontab -r' })
@@ -374,11 +374,11 @@ ok(record.payload.servers[0].rules.some((x) => x.pattern === 'crontab -r' && x.a
 r = await run({ command: 'crontab -r' })
 ok(r.ok === true && r.blocked === false, 'B4: 后续同命令经 allow 规则放行')
 
-// ── B5. 令牌与命令不匹配 → 拒绝;随后裁决清理该挂起 ──
+// ── B5. 令牌与命令不匹配 → Отклонить;随后裁决清理该挂起 ──
 r = await run({ command: 'shutdown -r now' })
 const tokF = r.confirmToken
 r = await run({ command: CMD, confirmToken: tokF })
-ok(r.ok === false && r.blocked === true && String(r.rule).includes('不匹配'), 'B5: 令牌与命令不匹配 → 拒绝')
+ok(r.ok === false && r.blocked === true && String(r.rule).includes('не соответствует'), 'B5: 令牌与命令不匹配 → Отклонить')
 const pendF = (await sessionsList()).find((s) => s.pending)
 await rpc('netshell.decide', { id: pendF.id, pendingId: pendF.pending, action: 'deny' })
 
@@ -390,7 +390,7 @@ ok(sweeps.length === sweepsBefore + 1 && typeof tokG === 'string', 'B7: 挂起�
 sweeps[sweeps.length - 1](undefined)
 await sleep(5)
 r = await run({ command: CMD, confirmToken: tokG })
-ok(r.ok === false && r.blocked === true && String(r.rule).includes('无效或已过期'), 'B7: sweep 后令牌作废 → 拒绝')
+ok(r.ok === false && r.blocked === true && String(r.rule).includes('недействителен или истёк'), 'B7: sweep 后令牌作废 → Отклонить')
 sessions = await sessionsList()
 ok(!sessions.some((s) => s.pending), 'B7: sweep 后挂起已撤销')
 
@@ -408,13 +408,13 @@ host2.apply({
 }, { enabled: true, routePath: '/netshell/rpc2' })
 const noUqSpawnBefore = spawnTerminalCalls
 r = await registered2.netshell_run.execute({ server: 'srv1', command: CMD }, { agent: AGENT, signal: undefined })
-ok(r.ok === false && r.blocked === true && r.action === 'connect-confirmation-unavailable' && !r.confirmToken, 'C: 无 userQuestions 服务 → 拒绝自动建连')
+ok(r.ok === false && r.blocked === true && r.action === 'connect-confirmation-unavailable' && !r.confirmToken, 'C: 无 userQuestions 服务 → Отклонить自动建连')
 ok(spawnTerminalCalls === noUqSpawnBefore, 'C: 无法确认时没有启动 SSH')
 
 // ── C1. 会话被用户断开后,下一次模型调用必须重新确认 ──
 fakeUQ.mode = 'answer'
-fakeUQ.answer = ['执行一次']
-fakeUQ.connectionAnswer = '允许本次连接'
+fakeUQ.answer = ['Выполнить один раз']
+fakeUQ.connectionAnswer = 'Разрешить это подключение'
 const liveBeforeUserDisconnect = (await sessionsList()).filter((s) => s.serverName === 'dev-box' && s.status === 'live')
 ok(liveBeforeUserDisconnect.length > 0, 'C1: 断开前存在存活远程会话')
 for (const session of liveBeforeUserDisconnect) await rpc('netshell.disconnect', { id: session.id })
@@ -424,7 +424,7 @@ const userReconnect = run({ command: 'echo after-user-disconnect' })
 await sleep(5)
 ok(spawnTerminalCalls === userReconnectSpawnBefore, 'C1: 用户断开后确认前不自动重连')
 ok(fakeUQ.requests.at(-1).questions[0].id === 'netshell-connect', 'C1: 用户断开后再次弹出连接确认')
-fakeUQ.releaseConnection('允许本次连接')
+fakeUQ.releaseConnection('Разрешить это подключение')
 r = await userReconnect
 ok(r.ok === true && String(r.output).includes('ok-output'), 'C1: 重新确认后恢复执行')
 

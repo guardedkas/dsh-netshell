@@ -118,12 +118,12 @@ const AGENT2 = { id: 'session-b', name: 'agent-b' }
 const fakeUQ = {
   askCalls: 0,
   requests: [],
-  connectionAnswer: '允许本次连接',
+  connectionAnswer: 'Разрешить это подключение',
   ask(request) {
     this.askCalls++
     this.requests.push(request)
     const question = request.questions[0]
-    const selected = question.id === 'netshell-connect' ? this.connectionAnswer : '执行一次'
+    const selected = question.id === 'netshell-connect' ? this.connectionAnswer : 'Выполнить один раз'
     return Promise.resolve({ answers: [{ id: question.id, selected: [selected] }] })
   },
 }
@@ -168,7 +168,7 @@ const waitFor = async (predicate, label) => {
   return false
 }
 
-// 1. 默认 unset; allow / deny / unset 通过 RPC 更新,非法输入拒绝。
+// 1. 默认 unset; allow / deny / unset 通过 RPC 更新,非法输入Отклонить。
 let gates = await gatesFor(AGENT.id)
 ok(Array.isArray(gates) && gates.length === 0, '初始 sessions.list gates 为空')
 let response = await setGate(AGENT.id, 'allow')
@@ -179,11 +179,11 @@ ok(response.status === 200 && response.json.state === 'deny' && await gateStateF
 response = await setGate(AGENT.id, 'unset')
 ok(response.status === 200 && response.json.state === 'unset' && await gateStateFor(AGENT.id) === 'unset', 'gates.set unset 删除状态')
 response = await setGate(AGENT.id, 'unknown')
-ok(response.status >= 400, '非法 gate state 被拒绝')
+ok(response.status >= 400, '非法 gate state 被Отклонить')
 response = await rpc('netshell.gates.set', { serverId: 'srv1', state: 'allow' })
-ok(response.status >= 400, '缺少 sessionId 的 gates.set 被拒绝')
+ok(response.status >= 400, '缺少 sessionId 的 gates.set 被Отклонить')
 response = await rpc('netshell.gates.set', { sessionId: AGENT.id, state: 'allow' })
-ok(response.status >= 400, '缺少 serverId 的 gates.set 被拒绝')
+ok(response.status >= 400, '缺少 serverId 的 gates.set 被Отклонить')
 
 // 2. 手动 deny 不弹确认卡、不启动终端或 SSH。
 response = await setGate(AGENT.id, 'deny')
@@ -203,22 +203,22 @@ ok(result.ok === true && result.blocked === false && String(result.output).inclu
 ok(fakeUQ.askCalls === askBeforeManualAllow, '手动 allow 不弹连接确认卡')
 ok(await gateStateFor(AGENT.id) === 'allow', '执行后仍保留 allow gate')
 
-// 4. 确认卡明确拒绝会同步为 deny,后续调用直接 blocked。
+// 4. 确认卡明确Отклонить会同步为 deny,后续调用直接 blocked。
 await setGate(AGENT.id, 'unset')
-fakeUQ.connectionAnswer = '拒绝'
+fakeUQ.connectionAnswer = 'Отклонить'
 const askBeforePromptDeny = fakeUQ.askCalls
 result = await runAs(AGENT, { command: 'echo first-connect-denied' })
 ok(fakeUQ.askCalls === askBeforePromptDeny + 1, '未设置 gate 时连接前弹确认卡')
-ok(await gateStateFor(AGENT.id) === 'deny', '确认卡回答拒绝同步为 deny gate')
+ok(await gateStateFor(AGENT.id) === 'deny', '确认卡回答Отклонить同步为 deny gate')
 const askBeforeRetryDeny = fakeUQ.askCalls
 const terminalBeforeRetryDeny = terminalSpawns
 result = await runAs(AGENT, { command: 'echo retry-denied' })
-ok(result.blocked === true && result.action === 'session-disabled', '确认卡拒绝后再次调用直接 blocked')
-ok(fakeUQ.askCalls === askBeforeRetryDeny && terminalSpawns === terminalBeforeRetryDeny, '拒绝后再次调用不弹卡且不建 terminal')
+ok(result.blocked === true && result.action === 'session-disabled', '确认卡Отклонить后再次调用直接 blocked')
+ok(fakeUQ.askCalls === askBeforeRetryDeny && terminalSpawns === terminalBeforeRetryDeny, 'Отклонить后再次调用不弹卡且不建 terminal')
 
 // 5. 确认卡回答允许会同步为 allow。
 await setGate(AGENT.id, 'unset')
-fakeUQ.connectionAnswer = '允许本次连接'
+fakeUQ.connectionAnswer = 'Разрешить это подключение'
 result = await runAs(AGENT, { command: 'echo first-connect-allowed' })
 ok(result.ok === true && result.blocked === false, '确认卡允许后命令执行成功')
 ok(await gateStateFor(AGENT.id) === 'allow', '确认卡回答允许同步为 allow gate')
@@ -237,7 +237,7 @@ result = await runAs(AGENT2, { command: 'echo second-agent' })
 ok(result.ok === true && fakeUQ.askCalls === askBeforeSecondAgent + 1, '另一会话首次使用仍独立询问')
 ok(await gateStateFor(AGENT.id) === 'deny' && await gateStateFor(AGENT2.id) === 'allow', '两个 Agent 的 gate 状态彼此隔离')
 
-// 8. sessions.list 报告 AI 忙碌;共享 PTY 执行期间拒绝普通输入并允许 Ctrl+C。
+// 8. sessions.list 报告 AI 忙碌;共享 PTY 执行期间Отклонить普通输入并允许 Ctrl+C。
 const listed = await rpc('netshell.sessions.list', { sessionId: AGENT2.id })
 const remoteSession = listed.json.sessions.find((item) => item.serverId === 'srv1')
 ok(!!remoteSession && remoteSession.serverName === 'dev-box', 'sessions.list 条目包含 serverId 和 serverName')
@@ -251,7 +251,7 @@ if (captured) {
   const busySession = busyList.json.sessions.find((item) => item.id === remoteSession.id)
   ok(!!busySession && busySession.agentBusy === true && busySession.aiCommandActive === true, '工具执行期间 sessions.list 报告 AI 正在占用 PTY')
   response = await rpc('netshell.input', { id: remoteSession.id, data: 'echo interleaved\r' })
-  ok(response.status >= 400 && String(response.json.error).includes('AI 正在当前终端执行命令'), 'AI 执行期间拒绝普通终端输入')
+  ok(response.status >= 400 && String(response.json.error).includes('ИИ выполняет команду в текущем терминале'), 'AI 执行期间Отклонить普通终端输入')
   response = await rpc('netshell.input', { id: remoteSession.id, data: '\u0003' })
   result = await busyRun
   ok(response.status === 200 && result.action === 'interrupted', 'Ctrl+C 中断 AI 命令并恢复共享 shell')
@@ -270,7 +270,7 @@ if (liveSession) {
   ok(response.status === 200 && response.json.ok === true, 'netshell.disconnect 成功')
   ok(await gateStateFor(AGENT.id) === 'unset' && await gateStateFor(AGENT2.id) === 'unset', 'disconnect 清除该服务器所有会话的 gate')
   const askBeforeReconnect = fakeUQ.askCalls
-  fakeUQ.connectionAnswer = '允许本次连接'
+  fakeUQ.connectionAnswer = 'Разрешить это подключение'
   result = await runAs(AGENT, { command: 'echo reconnect-after-disconnect' })
   ok(result.ok === true && fakeUQ.askCalls === askBeforeReconnect + 1, 'disconnect 后下次调用恢复连接前询问')
   ok(await gateStateFor(AGENT.id) === 'allow', '重新确认后 gate 回到 allow')
