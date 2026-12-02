@@ -5,45 +5,45 @@ var PKEY = 'netshell/profiles'
 var TOOL_ASK_TTL = 600000
 
 var BUILTIN_RULES = [
-  { pattern: 'rm -rf /*', action: 'deny', note: '递归强删根路径' },
-  { pattern: 'rm -fr /*', action: 'deny', note: '递归强删根路径' },
-  { pattern: 'rm -rf /', action: 'deny', note: '递归强删根路径' },
-  { pattern: 'mkfs*', action: 'deny', note: '格式化文件系统' },
-  { pattern: 'dd if=* of=/dev/*', action: 'deny', note: 'dd 直写设备' },
-  { pattern: 'dd of=/dev/*', action: 'deny', note: 'dd 直写设备' },
-  { pattern: '*>/dev/sd*', action: 'deny', note: '覆写磁盘设备' },
-  { pattern: ':(){ :|:& };:', action: 'deny', note: 'fork 炸弹' },
-  { pattern: 'chmod -R 777 /*', action: 'deny', note: '根路径全开放权限' },
-  { pattern: 'rm -rf *', action: 'ask', note: '递归强删' },
-  { pattern: 'rm -fr *', action: 'ask', note: '递归强删' },
-  { pattern: 'rm -r *', action: 'ask', note: '递归删除' },
-  { pattern: 'rm *', action: 'ask', note: '删除文件/目录' },
-  { pattern: 'shutdown*', action: 'ask', note: '关机' },
-  { pattern: 'reboot*', action: 'ask', note: '重启' },
-  { pattern: 'halt*', action: 'ask', note: '停机' },
-  { pattern: 'poweroff*', action: 'ask', note: '关机' },
-  { pattern: 'init 0', action: 'ask', note: '关机' },
-  { pattern: 'init 6', action: 'ask', note: '重启' },
-  { pattern: 'drop database *', action: 'ask', note: '删除数据库' },
-  { pattern: 'drop table *', action: 'ask', note: '删除数据表' },
-  { pattern: 'truncate table *', action: 'ask', note: '清空数据表' },
-  { pattern: 'git push --force*', action: 'ask', note: '强推覆盖远端' },
-  { pattern: 'git push -f*', action: 'ask', note: '强推覆盖远端' },
-  { pattern: 'git reset --hard*', action: 'ask', note: '硬重置丢弃改动' },
-  { pattern: 'iptables -F*', action: 'ask', note: '清空防火墙规则' },
-  { pattern: 'nft flush*', action: 'ask', note: '清空防火墙规则' },
-  { pattern: 'crontab -r*', action: 'ask', note: '删除全部定时任务' },
-  { pattern: 'docker system prune*', action: 'ask', note: '清理 docker 资源' },
-  { pattern: 'docker volume rm*', action: 'ask', note: '删除数据卷' },
-  { pattern: 'kubectl delete *', action: 'ask', note: '删除 k8s 资源' },
-  { pattern: 'chmod -R 777 *', action: 'ask', note: '递归全开放权限' },
-  { pattern: 'apt remove*', action: 'ask', note: '卸载系统包' },
-  { pattern: 'apt-get remove*', action: 'ask', note: '卸载系统包' },
-  { pattern: 'apt purge*', action: 'ask', note: '卸载系统包' },
-  { pattern: 'yum remove*', action: 'ask', note: '卸载系统包' },
-  { pattern: 'yum erase*', action: 'ask', note: '卸载系统包' },
-  { pattern: 'dd*', action: 'ask', note: '低级磁盘写入' },
-  { pattern: 'history -c', action: 'ask', note: '清除 shell 历史' }
+  { pattern: 'rm -rf /*', action: 'deny', note: 'рекурсивное удаление корня' },
+  { pattern: 'rm -fr /*', action: 'deny', note: 'рекурсивное удаление корня' },
+  { pattern: 'rm -rf /', action: 'deny', note: 'рекурсивное удаление корня' },
+  { pattern: 'mkfs*', action: 'deny', note: 'форматирование файловой системы' },
+  { pattern: 'dd if=* of=/dev/*', action: 'deny', note: 'прямая запись dd на устройство' },
+  { pattern: 'dd of=/dev/*', action: 'deny', note: 'прямая запись dd на устройство' },
+  { pattern: '*>/dev/sd*', action: 'deny', note: 'перезапись диска' },
+  { pattern: ':(){ :|:& };:', action: 'deny', note: 'fork-бомба' },
+  { pattern: 'chmod -R 777 /*', action: 'deny', note: 'полные права на корень' },
+  { pattern: 'rm -rf *', action: 'ask', note: 'рекурсивное удаление с --force' },
+  { pattern: 'rm -fr *', action: 'ask', note: 'рекурсивное удаление с --force' },
+  { pattern: 'rm -r *', action: 'ask', note: 'рекурсивное удаление' },
+  { pattern: 'rm *', action: 'ask', note: 'удаление файлов/каталогов' },
+  { pattern: 'shutdown*', action: 'ask', note: 'выключение' },
+  { pattern: 'reboot*', action: 'ask', note: 'перезагрузка' },
+  { pattern: 'halt*', action: 'ask', note: 'остановка' },
+  { pattern: 'poweroff*', action: 'ask', note: 'выключение' },
+  { pattern: 'init 0', action: 'ask', note: 'выключение' },
+  { pattern: 'init 6', action: 'ask', note: 'перезагрузка' },
+  { pattern: 'drop database *', action: 'ask', note: 'удаление базы данных' },
+  { pattern: 'drop table *', action: 'ask', note: 'удаление таблицы' },
+  { pattern: 'truncate table *', action: 'ask', note: 'очистка таблицы' },
+  { pattern: 'git push --force*', action: 'ask', note: 'force-push поверх удалённой ветки' },
+  { pattern: 'git push -f*', action: 'ask', note: 'force-push поверх удалённой ветки' },
+  { pattern: 'git reset --hard*', action: 'ask', note: 'hard reset с потерей изменений' },
+  { pattern: 'iptables -F*', action: 'ask', note: 'очистка правил firewall' },
+  { pattern: 'nft flush*', action: 'ask', note: 'очистка правил firewall' },
+  { pattern: 'crontab -r*', action: 'ask', note: 'удаление всех заданий cron' },
+  { pattern: 'docker system prune*', action: 'ask', note: 'очистка ресурсов docker' },
+  { pattern: 'docker volume rm*', action: 'ask', note: 'удаление docker-томов' },
+  { pattern: 'kubectl delete *', action: 'ask', note: 'удаление ресурсов k8s' },
+  { pattern: 'chmod -R 777 *', action: 'ask', note: 'рекурсивно полные права' },
+  { pattern: 'apt remove*', action: 'ask', note: 'удаление системного пакета' },
+  { pattern: 'apt-get remove*', action: 'ask', note: 'удаление системного пакета' },
+  { pattern: 'apt purge*', action: 'ask', note: 'удаление системного пакета' },
+  { pattern: 'yum remove*', action: 'ask', note: 'удаление системного пакета' },
+  { pattern: 'yum erase*', action: 'ask', note: 'удаление системного пакета' },
+  { pattern: 'dd*', action: 'ask', note: 'низкоуровневая запись на диск' },
+  { pattern: 'history -c', action: 'ask', note: 'очистка истории shell' }
 ]
 
 // 跨 realm 要点:本插件代码运行在 node:vm 沙箱 realm,沙箱里new的对象字面量
@@ -106,7 +106,7 @@ function evaluateFor(server, cmd) {
   var bhit = matchRule(BUILTIN_RULES.filter(function (r) { return r.action === 'ask' }), cmd)
   if (bhit) return { action: 'ask', rule: bhit }
   var level = server && server.level ? server.level : 'guarded'
-  if (level === 'locked') return { action: 'ask', rule: { pattern: '*', note: 'locked 模式:白名单外一律确认' } }
+  if (level === 'locked') return { action: 'ask', rule: { pattern: '*', note: 'режим locked: всё вне белого списка требует подтверждения' } }
   return { action: 'allow', rule: null }
 }
 
@@ -183,10 +183,10 @@ return {
     }
 
     function sessionGateBlockedResult(server, cmd) {
-      var name = (server && (server.name || server.host)) || '目标服务器'
+      var name = (server && (server.name || server.host)) || 'целевой сервер'
       return {
         ok: false, blocked: true, action: 'session-disabled', rule: null, output: '', command: cmd,
-        message: '当前会话已被用户禁用「' + name + '」服务器,如需使用请在「远程终端」面板左侧点击「启用」。'
+        message: 'текущая сессия отключила сервер «' + name + '»: чтобы использовать его, включите сервер в панели «Удалённый терминал» слева.',
       }
     }
 
@@ -218,11 +218,11 @@ return {
         s.dropped += cut
       }
       s.tail = (s.tail + chunk).slice(-60)
-      if (/permission denied/i.test(chunk)) s.hint = '认证失败:密码错误或被服务器拒绝'
-      else if (/connection refused/i.test(chunk)) s.hint = '连接被拒绝:目标端口未开放'
-      else if (/connection timed out|operation timed out/i.test(chunk)) s.hint = '连接超时'
-      else if (/could not resolve hostname/i.test(chunk)) s.hint = '主机名无法解析'
-      else if (/host key verification failed|remote host identification has changed/i.test(chunk)) s.hint = '主机密钥校验失败:服务器指纹与已记录不一致(可能重装系统或被劫持);确认是重装后,清除 ~/.dsh/netshell/known_hosts 中该主机条目再试'
+      if (/permission denied/i.test(chunk)) s.hint = 'аутентификация не удалась: неверный пароль или сервер отклонил вход'
+      else if (/connection refused/i.test(chunk)) s.hint = 'в соединении отказано: целевой порт закрыт'
+      else if (/connection timed out|operation timed out/i.test(chunk)) s.hint = 'таймаут соединения'
+      else if (/could not resolve hostname/i.test(chunk)) s.hint = 'не удалось разрешить имя хоста'
+      else if (/host key verification failed|remote host identification has changed/i.test(chunk)) s.hint = 'проверка ключа хоста не удалась: отпечаток не совпадает с записанным (возможна переустановка системы или MITM); если это переустановка, удалите запись хоста из ~/.dsh/netshell/known_hosts и повторите'
       if (s.status === 'connecting') s.status = 'live'
       if (/password\s*:\s*$/i.test(s.tail) || /password for .*:/i.test(s.tail)) s.atPwPrompt = true
     }
@@ -234,7 +234,7 @@ return {
       s.aiCommandActive = false
       s.aiInterrupted = false
       s.agentBusy = false
-      s.closedReason = s.hint || ('远程会话结束 (exit=' + (outcome && outcome.exitCode != null ? outcome.exitCode : 'signal') + ')')
+      s.closedReason = s.hint || ('удалённая сессия завершена (exit=' + (outcome && outcome.exitCode != null ? outcome.exitCode : 'signal') + ')')
       pushEvent(s, { type: 'closed', reason: s.closedReason })
       cleanupAskpass(s)
     }
@@ -384,7 +384,7 @@ return {
             return hostBlank(refFor(server.id)).then(function (rule) {
               rule.pattern = cmd
               rule.action = 'allow'
-              rule.note = '用户永久放行'
+              rule.note = 'разрешено пользователем навсегда'
               rules.push(rule)
               arr[i].rules = rules
               return cur
@@ -443,7 +443,7 @@ return {
     }
 
     function modelConnectionResult(server, action, detail) {
-      var name = (server && (server.name || server.host)) || '目标服务器'
+      var name = (server && (server.name || server.host)) || 'целевой сервер'
       var suffix = detail ? ' ' + detail : ''
       return {
         ok: false,
@@ -452,7 +452,7 @@ return {
         needsConfirmation: true,
         server: server && server.id,
         output: '',
-        message: '未建立到「' + name + '」的远程连接。' + suffix
+        message: 'нет удалённого подключения к «' + name + '».' + suffix
       }
     }
 
@@ -464,17 +464,17 @@ return {
       if (!uq || !exec || !exec.agent) {
         return Promise.resolve({
           approved: false,
-          result: modelConnectionResult(server, 'connect-confirmation-unavailable', '当前无法弹出用户确认卡,为安全起见未自动连接。[' + rq.diag + ']')
+          result: modelConnectionResult(server, 'connect-confirmation-unavailable', 'карточка подтверждения сейчас недоступна, поэтому соединение не установлено из соображений безопасности. [' + rq.diag + ']')
         })
       }
       var question = {
         id: 'netshell-connect',
-        header: '远程连接确认',
-        question: '模型请求连接「' + (server.name || server.host) + '」并执行远程命令,是否允许?' + NL + '$ ' + String(cmd || ''),
-        detail: '这是首次使用该服务器,或用户之前手动断开过该服务器。允许后当前模型会话可持续使用该服务器(可在「远程终端」面板左侧随时禁用);拒绝会在当前会话禁用该服务器。',
+        header: 'Подтверждение удалённого подключения',
+        question: 'Модель запрашивает подключение к «' + (server.name || server.host) + '» и выполнение удалённой команды. Разрешить?' + NL + '$ ' + String(cmd || ''),
+        detail: 'Этот сервер используется впервые, или вы ранее вручную отключали его. После разрешения текущая сессия модели сможет пользоваться сервером (включить/отключить можно в панели «Удалённый терминал» слева); отказ отключит сервер в этой сессии.',
         options: [
-          { label: '允许本次连接', description: '允许当前模型会话连接并持续使用该服务器,可在终端面板左侧随时禁用' },
-          { label: '拒绝', description: '不建立远程连接,并在当前会话禁用该服务器' }
+          { label: 'Разрешить это подключение', description: 'Разрешает текущей сессии модели подключаться и пользоваться сервером; отключить можно в панели терминала слева' },
+          { label: 'Отклонить', description: 'Не устанавливать удалённое соединение и отключить сервер в этой сессии' }
         ]
       }
       function ask(withAgent) {
@@ -485,30 +485,30 @@ return {
       function parseAnswer(ans) {
         var selected = ans && ans.answers && ans.answers[0] && ans.answers[0].selected
         var pick = Array.isArray(selected) && selected.length > 0 ? selected[0] : ''
-        if (pick === '允许本次连接') return { approved: true }
-        if (pick === '拒绝') {
+        if (pick === 'Разрешить это подключение') return { approved: true }
+        if (pick === 'Отклонить') {
           // 用户明确选择拒绝:除本次阻止外,还会把该服务器在当前会话标记为
           // deny,之后同一会话的模型调用不再重复弹卡(可在终端面板左侧重新启用)。
           return {
             approved: false,
             denied: true,
-            result: modelConnectionResult(server, 'connect-deny', '用户拒绝了本次连接确认,已在当前会话禁用该服务器。')
+            result: modelConnectionResult(server, 'connect-deny', 'пользователь отклонил подтверждение подключения, сервер отключён в этой сессии.'),
           }
         }
         // 空答案/自定义答案不是明确的拒绝选择,本次按安全默认阻止,但不改变门禁。
         return {
           approved: false,
-          result: modelConnectionResult(server, 'connect-deny', '连接确认没有收到有效选择。')
+          result: modelConnectionResult(server, 'connect-deny', 'подтверждение подключения не получило допустимого выбора.'),
         }
       }
       function failed(e, diag) {
         var code = (e && e.code) || '?'
         if (code === 'ASK_ABORTED') {
-          return { approved: false, result: modelConnectionResult(server, 'aborted', '用户中止了连接确认。') }
+          return { approved: false, result: modelConnectionResult(server, 'aborted', 'Пользователь прервал подтверждение подключения.') }
         }
         return {
           approved: false,
-          result: modelConnectionResult(server, 'connect-confirmation-unavailable', '当前无法完成用户确认,为安全起见未自动连接。[' + diag + ' code=' + code + ']')
+          result: modelConnectionResult(server, 'connect-confirmation-unavailable', 'Подтверждение пользователя сейчас невозможно, поэтому соединение не установлено из соображений безопасности. [' + diag + ' code=' + code + ']')
         }
       }
       return ask(true).then(parseAnswer, function (e) {
@@ -536,11 +536,11 @@ return {
     // 令牌只有在面板真实点击(allow/always/deny)后才可兑现,模型无法自行放行。
     // diag 是「为什么没弹原生卡」的诊断串,随 message 带出并打日志。
     function panelAskFallback(disp, server, cmd, askRule, diag) {
-      try { console.error('[netshell] 原生弹卡不可用,面板兜底 diag=' + (diag || 'none')) } catch (e) {}
+      try { console.error('[netshell] нативная карточка недоступна, используется панель, diag=' + (diag || 'none')) } catch (e) {}
       if (disp.pending) {
         return Promise.resolve({
           ok: false, blocked: true, action: 'ask', rule: askRule, command: cmd, output: '',
-          message: '该会话已有一条待确认命令(' + disp.pending.command + '),请先提醒用户在「远程终端」面板完成裁决。[' + (diag || '') + ']'
+          message: 'В этой сессии уже есть команда, ожидающая подтверждения (' + disp.pending.command + '); сначала попросите пользователя завершить решение в панели «Терминал». [' + (diag || '') + ']'
         })
       }
       nonce += 1
@@ -561,12 +561,12 @@ return {
       return Promise.resolve({
         ok: false, blocked: true, action: 'ask', needsConfirmation: true,
         confirmToken: tkey, rule: askRule, command: cmd, output: '',
-        message: '命令命中危险规则「' + askRule + '」,已挂起等待用户裁决(10 分钟内有效)。请调用 ask_user_question 提醒用户打开「远程终端」面板,点击「执行一次 / 永久放行该命令 / 拒绝」;面板裁决是唯一授权凭证,再用返回的 confirmToken 重新调用本工具。[未弹原生卡:' + (diag || '未知') + ']'
+        message: 'Команда сработала по опасному правилу «' + askRule + '» и приостановлена до решения пользователя (действует 10 минут). Вызовите ask_user_question, чтобы попросить пользователя открыть панель «Терминал» и нажать «Выполнить один раз / Всегда разрешать эту команду / Отклонить»; решение в панели — единственное основание для авторизации, затем повторно вызовите инструмент с полученным confirmToken. [нативная карточка не показана:' + (diag || 'неизвестно') + ']'
       })
     }
 
     function decide(s, pendingId, action) {
-      if (!s.pending || s.pending.id !== pendingId) return Promise.reject(new Error('没有匹配的待确认请求'))
+      if (!s.pending || s.pending.id !== pendingId) return Promise.reject(new Error('нет подходящего запроса на подтверждение'))
       var cmd = s.pending.command
       var from = s.pending.from || 'line'
       var token = s.pending.token || null
@@ -583,7 +583,7 @@ return {
       if (action === 'deny') {
         var denyWrite = canWrite && from === 'line' ? write(s, '\u0015') : Promise.resolve()
         return denyWrite.then(function () {
-          pushEvent(s, { type: 'deny', command: cmd, rule: '用户拒绝' })
+          pushEvent(s, { type: 'deny', command: cmd, rule: 'отклонено пользователем' })
           return { ok: true }
         })
       }
@@ -614,7 +614,7 @@ function runWindowsPowerShell(command, env) {
           var stdout = h.collected && h.collected.stdout ? h.collected.stdout.readFrom(0).text : ''
           var stderr = h.collected && h.collected.stderr ? h.collected.stderr.readFrom(0).text : ''
           if (!out || out.exitCode !== 0) {
-            throw new Error('Windows PowerShell 操作失败 (exit=' + (out && out.exitCode) + ')' + (stderr ? ': ' + stderr.trim() : ''))
+            throw new Error('Сбой операции Windows PowerShell (exit=' + (out && out.exitCode) + ')' + (stderr ? ': ' + stderr.trim() : ''))
           }
           return stdout.replace(/^\s+|\s+$/g, '')
         })
@@ -622,7 +622,7 @@ function runWindowsPowerShell(command, env) {
     }
 
     function preparePrivateKey(s, sourcePath) {
-      if (!sourcePath) return Promise.reject(new Error('私钥认证需要填写私钥路径'))
+      if (!sourcePath) return Promise.reject(new Error('для входа по ключу нужно указать путь к приватному ключу'))
       if (s.platform !== 'windows') return Promise.resolve(sourcePath)
       nonce += 1
       var directoryName = 'netshell-key-' + nsToken + '-' + nonce
@@ -642,7 +642,7 @@ function runWindowsPowerShell(command, env) {
         var parts = paths.split(/\r?\n/)
         var copyPath = parts[0]
         var copyDirectory = parts[1]
-        if (!copyPath || !copyDirectory) throw new Error('无法创建权限受限的 Windows 私钥副本')
+        if (!copyPath || !copyDirectory) throw new Error('не удалось создать копию приватного ключа с ограниченными правами в Windows')
         s.keyCopyPath = copyPath
         s.keyCopyDir = copyDirectory
         return copyPath
@@ -659,7 +659,7 @@ function runWindowsPowerShell(command, env) {
           '"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); [Console]::WriteLine([Environment]::GetEnvironmentVariable(' + quote + 'NETSHELL_PW' + quote + '))"' + CRLF
         var writeCommand = "$ErrorActionPreference = 'Stop'; $path = Join-Path $env:TEMP $env:NS_FILE; [System.IO.File]::WriteAllText($path, $env:NS_SCRIPT); Write-Output $path"
         return runWindowsPowerShell(writeCommand, { NS_FILE: windowsFileName, NS_SCRIPT: windowsScript }).then(function (dest) {
-          if (!dest) throw new Error('创建 Windows askpass 辅助脚本失败:未返回文件路径')
+          if (!dest) throw new Error('не удалось создать вспомогательный скрипт askpass для Windows: не возвращён путь к файлу')
           s.askpassPath = dest
           return dest
         })
@@ -676,7 +676,7 @@ function runWindowsPowerShell(command, env) {
         stdio: { stdin: 'ignore', stdout: { maxBytes: 2048 }, stderr: { maxBytes: 2048 } },
         graceMs: 5000
       }).done.then(function (out) {
-        if (out.exitCode !== 0) throw new Error('创建 askpass 辅助脚本失败 (exit=' + out.exitCode + ')')
+        if (out.exitCode !== 0) throw new Error('не удалось создать вспомогательный скрипт askpass (exit=' + out.exitCode + ')')
         s.askpassPath = dest
         return dest
       })
@@ -691,7 +691,7 @@ function runWindowsPowerShell(command, env) {
       if (mode === 'windows') {
         var windowsCommand = "$ErrorActionPreference = 'Stop'; $root = $env:DSH_HOME; if (-not $root) { $root = Join-Path $env:USERPROFILE '.dsh' }; $directory = Join-Path $root 'netshell'; New-Item -ItemType Directory -Force -Path $directory | Out-Null; $file = Join-Path $directory 'known_hosts'; $stream = [System.IO.File]::Open($file, [System.IO.FileMode]::OpenOrCreate, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::ReadWrite); $stream.Dispose(); Write-Output $file"
         job = runWindowsPowerShell(windowsCommand).then(function (text) {
-          if (!text) throw new Error('无法初始化插件私有 known_hosts 文件(DSH_HOME/netshell 或 ~/.dsh/netshell)')
+          if (!text) throw new Error('не удалось инициализировать приватный файл known_hosts плагина (DSH_HOME/netshell или ~/.dsh/netshell)')
           return text
         })
       } else {
@@ -706,7 +706,7 @@ function runWindowsPowerShell(command, env) {
         job = h.done.then(function (out) {
           var text = h.collected && h.collected.stdout ? h.collected.stdout.readFrom(0).text : ''
           text = text.replace(/^\s+|\s+$/g, '')
-          if (!out || out.exitCode !== 0 || !text) throw new Error('无法初始化插件私有 known_hosts 文件(~/.dsh/netshell/)')
+          if (!out || out.exitCode !== 0 || !text) throw new Error('не удалось инициализировать приватный файл known_hosts плагина (~/.dsh/netshell/)')
           return text
         })
       }
@@ -735,9 +735,9 @@ function runWindowsPowerShell(command, env) {
 
     harness.handle('netshell.profiles.save', function (args) {
       var sv = args && args.server
-      if (!sv || !sv.name || !sv.host || !sv.user) return Promise.reject(new Error('名称、主机、用户名为必填项'))
+      if (!sv || !sv.name || !sv.host || !sv.user) return Promise.reject(new Error('Название, хост и пользователь обязательны'))
       var port = parseInt(String(sv.port || '22'), 10)
-      if (!(port >= 1 && port <= 65535)) return Promise.reject(new Error('端口必须是 1-65535 的整数'))
+      if (!(port >= 1 && port <= 65535)) return Promise.reject(new Error('Порт должен быть целым числом от 1 до 65535'))
       return credentials.readRecord(PKEY).then(function (rec) {
         var old = rec && rec.kind === 'grant' && rec.payload && Array.isArray(rec.payload.servers) ? rec.payload.servers : null
         var target = null
@@ -794,7 +794,7 @@ function runWindowsPowerShell(command, env) {
 
     harness.handle('netshell.profiles.delete', function (args) {
       var id = args && args.id
-      if (!id) return Promise.reject(new Error('缺少 id'))
+      if (!id) return Promise.reject(new Error('не указан id'))
       clearServerGates(id)
       var stopJobs = []
       sessions.forEach(function (s) {
@@ -850,7 +850,7 @@ function runWindowsPowerShell(command, env) {
           var envJob = Promise.resolve(null)
           if (server.auth === 'password') {
             envJob = credentials.resolve(refFor(server.id)).then(function (rc) {
-              if (!rc || !rc.value) return Promise.reject(new Error('该服务器未设置密码,请先在设置中保存密码'))
+              if (!rc || !rc.value) return Promise.reject(new Error('для этого сервера не задан пароль — сохраните его в настройках'))
               return rc.value
             })
           }
@@ -922,7 +922,7 @@ function runWindowsPowerShell(command, env) {
             { name: 'cmd', kind: 'cmd' }
           ]
         function next(i) {
-          if (i >= candidates.length) return Promise.reject(new Error('找不到本地 Shell(bash/sh/pwsh/powershell/cmd)'))
+          if (i >= candidates.length) return Promise.reject(new Error('не найден локальный shell (bash/sh/pwsh/powershell/cmd)'))
           var candidate = candidates[i]
           return subprocess.resolveExecutable(candidate.name).then(function (path) {
             return { path: path, kind: candidate.kind }
@@ -936,7 +936,7 @@ function runWindowsPowerShell(command, env) {
       return resolveLocalShell().then(function (shell) {
         var s = {
           id: 'ns' + Date.now().toString(36) + (++nonce),
-          server: { id: 'local', name: '本地终端', local: true }, status: 'connecting', createdAt: Date.now(), lastHumanInputAt: 0,
+          server: { id: 'local', name: 'Локальный терминал', local: true }, status: 'connecting', createdAt: Date.now(), lastHumanInputAt: 0,
           outAll: '', outBase: 0, dropped: 0, events: [], evSeq: 0, line: '', hist: [], histIdx: undefined,
           pending: null, tail: '', atPwPrompt: false, hint: null, closedReason: null, askpassPath: null
         }
@@ -1021,7 +1021,7 @@ function runWindowsPowerShell(command, env) {
           }, function (e) {
             return {
               approved: false,
-              result: modelConnectionResult(server, 'connect-failed', 'SSH 会话建立失败:' + String((e && e.message) || e).slice(0, 180))
+              result: modelConnectionResult(server, 'connect-failed', 'не удалось установить SSH-сессию: ' + String((e && e.message) || e).slice(0, 180))
             }
           })
         })
@@ -1054,7 +1054,7 @@ function runWindowsPowerShell(command, env) {
       // 只有「人工敲入的行」才需要向远端发 \u0015 清掉已回写的命令;工具挂起从未
       // 碰过 PTY 行缓冲,清行反而会误伤用户可能正在输入的内容。
       var clear = from === 'line' && s.handle ? write(s, '\u0015') : Promise.resolve()
-      pushEvent(s, { type: 'deny', command: cmd, rule: rule || '超时或已取消' })
+      pushEvent(s, { type: 'deny', command: cmd, rule: rule || 'таймаут или отмена' })
       return clear
     }
 
@@ -1133,18 +1133,18 @@ function runWindowsPowerShell(command, env) {
       var errorResult = function (message, action) {
         return { ok: false, blocked: false, action: action || 'error', error: message, output: '', command: cmd }
       }
-      if (/[\r\n]/.test(cmd)) return Promise.resolve(errorResult('共享终端仅接受单行命令；请把多行脚本保存为文件后再运行。'))
-      if (!s || !s.handle || s.status === 'closed') return Promise.resolve(errorResult('终端会话已断开，命令未执行。'))
-      if (s.pending) return Promise.resolve(errorResult('终端有待确认命令，请先完成或拒绝该确认。', 'busy'))
-      if (s.line) return Promise.resolve(errorResult('终端当前有未提交输入，请先执行或清空该行。', 'busy'))
-      if (s.aiCommandActive) return Promise.resolve(errorResult('此终端已有 AI 命令正在执行。', 'busy'))
+      if (/[\r\n]/.test(cmd)) return Promise.resolve(errorResult('общий терминал принимает только однострочные команды; сохраните многострочный скрипт в файл и запустите его.'))
+      if (!s || !s.handle || s.status === 'closed') return Promise.resolve(errorResult('сессия терминала отключена, команда не выполнена.'))
+      if (s.pending) return Promise.resolve(errorResult('в терминале есть команда, ожидающая подтверждения; сначала завершите или отклоните её.', 'busy'))
+      if (s.line) return Promise.resolve(errorResult('в терминале есть неотправленный ввод; сначала выполните или очистите строку.', 'busy'))
+      if (s.aiCommandActive) return Promise.resolve(errorResult('в этом терминале уже выполняется команда ИИ.', 'busy'))
       return waitShellReady(s, 15000, signal).then(function (ready) {
         if (!ready) {
-          var reason = signal && signal.aborted ? '命令已取消，终端未执行。' : '终端未回到可识别的 Shell 提示符，命令未执行。'
+          var reason = signal && signal.aborted ? 'команда отменена, в терминале не выполнена.' : 'терминал не вернулся к распознаваемому приглашению shell, команда не выполнена.'
           return errorResult(reason, signal && signal.aborted ? 'aborted' : 'busy')
         }
-        if (s.pending || s.line) return errorResult('终端当前正在处理其他输入，命令未执行。', 'busy')
-        if (s.status === 'closed' || !s.handle) return errorResult('终端会话已断开，命令未执行。')
+        if (s.pending || s.line) return errorResult('терминал занят другим вводом, команда не выполнена.', 'busy')
+        if (s.status === 'closed' || !s.handle) return errorResult('сессия терминала отключена, команда не выполнена.')
         var fromAbs = s.outBase + s.outAll.length
         s.aiCommandActive = true
         s.aiInterrupted = false
@@ -1165,14 +1165,14 @@ function runWindowsPowerShell(command, env) {
               action: interrupted ? 'interrupted' : 'allow',
               output: outputSince(s, fromAbs), command: cmd
             }
-            if (interrupted) result.error = '命令已由用户中断。'
+            if (interrupted) result.error = 'команда прервана пользователем.'
             return result
           }
           if (res.outcome === 'closed') {
             s.aiCommandActive = false
-            return errorResult('终端会话已断开。', 'closed')
+            return errorResult('сессия терминала отключена.', 'closed')
           }
-          var reason = res.outcome === 'aborted' ? '工具调用已取消' : '命令执行超时'
+          var reason = res.outcome === 'aborted' ? 'вызов инструмента отменён' : 'истекло время выполнения команды'
           return write(s, '\u0003').catch(function () {}).then(function () {
             return waitForShellPrompt(s, fromAbs, 5000, null)
           }).then(function (recovered) {
@@ -1182,14 +1182,14 @@ function runWindowsPowerShell(command, env) {
             } else monitorShellRecovery(s, fromAbs)
             return {
               ok: false, blocked: false, action: res.outcome === 'aborted' ? 'aborted' : 'timeout',
-              error: reason + '，已向 PTY 发送 Ctrl+C。' + (s.aiCommandActive ? '终端仍在恢复，期间只接受 Ctrl+C。' : ''),
+              error: reason + ', в PTY отправлен Ctrl+C.' + (s.aiCommandActive ? ' терминал восстанавливается, пока принимается только Ctrl+C.' : ''),
               output: outputSince(s, fromAbs), command: cmd
             }
           })
         }, function (error) {
           s.aiCommandActive = false
           s.aiInterrupted = false
-          return errorResult('向终端写入命令失败: ' + String((error && error.message) || error))
+          return errorResult('не удалось записать команду в терминал: ' + String((error && error.message) || error))
         })
       })
     }
@@ -1198,20 +1198,20 @@ function runWindowsPowerShell(command, env) {
       var serverId = args && args.server
       var cmd = args && args.command
       var timeoutMs = args && typeof args.timeoutMs === 'number' ? args.timeoutMs : 30000
-      if (!serverId) return Promise.reject(new Error('缺少 server 参数'))
-      if (!cmd || typeof cmd !== 'string') return Promise.reject(new Error('缺少 command 参数'))
+      if (!serverId) return Promise.reject(new Error('не указан параметр server'))
+      if (!cmd || typeof cmd !== 'string') return Promise.reject(new Error('не указан параметр command'))
       if (/[\r\n]/.test(cmd)) return Promise.resolve({
         ok: false, blocked: false, action: 'error', command: cmd, output: '',
-        error: '共享终端仅接受单行命令；请把多行脚本保存为文件后再运行。'
+        error: 'общий терминал принимает только однострочные команды; сохраните многострочный скрипт в файл и запустите его.'
       })
       return resolveServer(serverId).then(function (server) {
-        if (!server) return Promise.reject(new Error('找不到服务器档案: ' + serverId))
+        if (!server) return Promise.reject(new Error('профиль сервера не найден: ' + serverId))
         // 硬拒绝命令无需建立 SSH,避免连上服务器后才发现命令本来就不允许。
         var initial = evaluateFor(server, cmd)
         if (initial.action === 'deny') {
           var initialRule = initial.rule && (initial.rule.note || initial.rule.pattern)
           return {
-            ok: false, blocked: true, action: 'deny', rule: initialRule || '内置规则', output: '', command: cmd
+            ok: false, blocked: true, action: 'deny', rule: initialRule || 'встроенное правило', output: '', command: cmd
           }
         }
         // 会话级门禁:用户在终端面板左侧禁用了该服务器 → 直接拒绝,不弹卡、不建 SSH。
@@ -1224,7 +1224,7 @@ function runWindowsPowerShell(command, env) {
           if (!connection.approved) return connection.result
           var disp = connection.session
           if (disp.agentBusy || disp.aiCommandActive) {
-            return { ok: false, blocked: false, action: 'busy', error: '此终端已有 AI 操作正在处理，请稍后重试。', output: '', command: cmd }
+            return { ok: false, blocked: false, action: 'busy', error: 'в этом терминале уже выполняется операция ИИ, повторите позже.', output: '', command: cmd }
           }
           disp.agentBusy = true
           var toolBody = function () {
@@ -1233,22 +1233,22 @@ function runWindowsPowerShell(command, env) {
                // 连接等待超时或被取消时,销毁尚未就绪的会话,但保留会话级门禁状态;
                // 下一次模型调用可以自动重连,不复用这条半连接状态。
                if (disp.status === 'connecting') {
-                 disp.hint = '连接等待超时或已取消'
+                 disp.hint = 'ожидание подключения истекло или отменено'
                  return terminateHandle(disp).catch(function () {}).then(function () {
                    onExit(disp, { exitCode: null, signal: 'timeout' })
-                   return { ok: false, blocked: false, error: '会话未就绪或已断开:' + (disp.closedReason || disp.hint || 'unknown'), output: '' }
+                   return { ok: false, blocked: false, error: 'сессия не готова или уже закрыта: ' + (disp.closedReason || disp.hint || 'unknown'), output: '' }
                  })
                }
-               return { ok: false, blocked: false, error: '会话未就绪或已断开:' + (disp.closedReason || disp.hint || 'unknown'), output: '' }
+               return { ok: false, blocked: false, error: 'сессия не готова или уже закрыта: ' + (disp.closedReason || disp.hint || 'unknown'), output: '' }
              }
             var v = evaluateFor(server, cmd)
             var ruleNote = v.rule && (v.rule.note || v.rule.pattern)
             if (v.action === 'deny') {
-              pushEvent(disp, { type: 'deny', command: cmd, rule: ruleNote || '内置规则' })
-              return Promise.resolve({ ok: false, blocked: true, action: 'deny', rule: ruleNote || '内置规则', output: '', command: cmd })
+              pushEvent(disp, { type: 'deny', command: cmd, rule: ruleNote || 'встроенное правило' })
+              return Promise.resolve({ ok: false, blocked: true, action: 'deny', rule: ruleNote || 'встроенное правило', output: '', command: cmd })
             }
             if (v.action === 'ask') {
-              var askRule = ruleNote || 'locked 模式白名单外'
+              var askRule = ruleNote || 'вне белого списка режима locked'
               pushEvent(disp, { type: 'ask', command: cmd, rule: askRule })
               // 授权统一入口:kind 为 'allow' | 'always'。授权只能来自真实的人工裁决
               // (确认卡答案 / 面板点击);模型的 choice 参数不再作为授权依据。
@@ -1271,17 +1271,17 @@ function runWindowsPowerShell(command, env) {
                 var pend = askTokens.get(confirmToken)
                 if (!pend || Date.now() - pend.at > TOOL_ASK_TTL) {
                   askTokens.delete(confirmToken)
-                  return deniedResult('确认令牌无效或已过期')
+                  return deniedResult('токен подтверждения недействителен или истёк')
                 }
                 if (pend.serverId !== server.id || pend.cmd !== cmd) {
                   askTokens.delete(confirmToken)
-                  return deniedResult('确认令牌与命令不匹配')
+                  return deniedResult('токен подтверждения не соответствует команде')
                 }
                 if (!pend.decision) {
                   return {
                     ok: false, blocked: true, action: 'ask', needsConfirmation: true,
                     confirmToken: confirmToken, rule: askRule, command: cmd, output: '',
-                    message: '用户尚未在「远程终端」面板裁决(执行一次 / 永久放行该命令 / 拒绝),confirmToken 仍有效。请提醒用户完成面板裁决后再重跑。'
+                    message: 'пользователь ещё не принял решение в панели «Терминал» (Выполнить один раз / Всегда разрешать эту команду / Отклонить), confirmToken всё ещё действителен. Попросите пользователя завершить решение и повторите запуск.'
                   }
                 }
                 askTokens.delete(confirmToken)
@@ -1299,7 +1299,7 @@ function runWindowsPowerShell(command, env) {
               if (disp.pending) {
                 return {
                   ok: false, blocked: true, action: 'ask', rule: askRule, command: cmd, output: '',
-                  message: '该会话已有一条待确认命令(' + disp.pending.command + '),请先提醒用户在「远程终端」面板完成裁决。'
+                  message: 'В этой сессии уже есть команда, ожидающая подтверждения (' + disp.pending.command + '); сначала попросите пользователя завершить решение в панели «Терминал».'
                 }
               }
               // 路径三(首选):插件直调宿主 userQuestions.ask —— 确认卡原生弹在对话窗口,
@@ -1313,13 +1313,13 @@ function runWindowsPowerShell(command, env) {
                   var req = {
                     questions: [{
                       id: 'netshell-guard',
-                      header: '危险命令确认',
-                      question: '在「' + (server.name || server.host) + '」执行命中危险规则的命令,是否放行?' + NL + '$ ' + cmd,
-                      detail: '匹配规则:' + askRule,
+                      header: 'Подтверждение опасной команды',
+                      question: 'На «' + (server.name || server.host) + '» выполняется команда по опасному правилу. Разрешить?' + NL + '$ ' + cmd,
+                      detail: 'Правило:' + askRule,
                       options: [
-                        { label: '执行一次', description: '本次放行,立即执行' },
-                        { label: '永久放行该命令', description: '按原文写入该服务器规则表后执行' },
-                        { label: '拒绝', description: '不执行' }
+                        { label: 'Выполнить один раз', description: 'Разрешить в этот раз и выполнить сразу' },
+                        { label: 'Всегда разрешать эту команду', description: 'Записать в правила этого сервера и выполнить' },
+                        { label: 'Отклонить', description: 'Не выполнять' }
                       ]
                     }],
                     signal: exec.signal
@@ -1330,14 +1330,14 @@ function runWindowsPowerShell(command, env) {
                 var onGuardAns = function (ans) {
                   var sel = (ans && ans.answers && ans.answers[0] && ans.answers[0].selected) || []
                   var pick = sel.length > 0 ? sel[0] : ''
-                  if (pick === '永久放行该命令') return confirmedRun('always')
-                  if (pick === '执行一次') return confirmedRun('allow')
+                  if (pick === 'Всегда разрешать эту команду') return confirmedRun('always')
+                  if (pick === 'Выполнить один раз') return confirmedRun('allow')
                   // 拒绝 / 自定义文本 / 空答案 / 未知选项一律按拒绝(安全默认)。
                   return deniedResult(askRule)
                 }
                 return guardAsk(true).then(onGuardAns, function (e) {
                   if (e && e.code === 'ASK_ABORTED') {
-                    pushEvent(disp, { type: 'deny', command: cmd, rule: '用户中止' })
+                    pushEvent(disp, { type: 'deny', command: cmd, rule: 'прервано пользователем' })
                     return { ok: false, blocked: true, action: 'aborted', rule: askRule, output: '', command: cmd }
                   }
                   var code1 = (e && e.code) || '?'
@@ -1347,18 +1347,18 @@ function runWindowsPowerShell(command, env) {
                     return guardAsk(false).then(onGuardAns, function (e2) {
                       var code2 = (e2 && e2.code) || '?'
                       if (e2 && e2.code === 'ASK_ABORTED') {
-                        pushEvent(disp, { type: 'deny', command: cmd, rule: '用户中止' })
+                        pushEvent(disp, { type: 'deny', command: cmd, rule: 'прервано пользователем' })
                         return { ok: false, blocked: true, action: 'aborted', rule: askRule, output: '', command: cmd }
                       }
-                      return panelAskFallback(disp, server, cmd, askRule, 'ask失败 ' + code1 + '+全局' + code2 + ': ' + String((e2 && e2.message) || e2).slice(0, 140) + ' | ' + rq.diag)
+                      return panelAskFallback(disp, server, cmd, askRule, 'ask не удался ' + code1 + '+глобально' + code2 + ': ' + String((e2 && e2.message) || e2).slice(0, 140) + ' | ' + rq.diag)
                     })
                   }
                   // 无 answerer / 子代理上下文(DELEGATED_CALLER)等 → 面板回退。
-                  return panelAskFallback(disp, server, cmd, askRule, 'ask失败 ' + code1 + ': ' + String((e && e.message) || e).slice(0, 180) + ' | ' + rq.diag)
+                  return panelAskFallback(disp, server, cmd, askRule, 'ask не удался ' + code1 + ': ' + String((e && e.message) || e).slice(0, 180) + ' | ' + rq.diag)
                 })
               }
               // 路径四:取不到 userQuestions 服务 → 面板挂起回退(带诊断)。
-              return panelAskFallback(disp, server, cmd, askRule, 'uq未解析 ' + rq.diag)
+              return panelAskFallback(disp, server, cmd, askRule, 'uq не разрешён ' + rq.diag)
             }
             return runOnSession(disp, cmd, timeoutMs, exec && exec.signal)
           })
@@ -1371,7 +1371,7 @@ function runWindowsPowerShell(command, env) {
     harness.handle('netshell.connect', function (args) {
       var serverId = args && args.serverId
       return resolveServer(serverId).then(function (server) {
-        if (!server) return Promise.reject(new Error('找不到服务器档案: ' + serverId))
+        if (!server) return Promise.reject(new Error('профиль сервера не найден: ' + serverId))
         return spawnSession(server).then(function (s) { return { id: s.id, pid: s.handle.pid } })
       })
     })
@@ -1416,13 +1416,13 @@ function runWindowsPowerShell(command, env) {
       var sessionId = args && args.sessionId != null ? String(args.sessionId) : ''
       var serverId = args && args.serverId != null ? String(args.serverId) : ''
       var state = args && args.state
-      if (!sessionId) return Promise.reject(new Error('缺少 sessionId'))
-      if (!serverId) return Promise.reject(new Error('缺少 serverId'))
+      if (!sessionId) return Promise.reject(new Error('не указан sessionId'))
+      if (!serverId) return Promise.reject(new Error('не указан serverId'))
       if (state !== 'allow' && state !== 'deny' && state !== 'unset') {
-        return Promise.reject(new Error('state 必须是 allow / deny / unset'))
+        return Promise.reject(new Error('state должен быть allow / deny / unset'))
       }
       return resolveServer(serverId).then(function (server) {
-        if (!server) return Promise.reject(new Error('找不到服务器档案: ' + serverId))
+        if (!server) return Promise.reject(new Error('профиль сервера не найден: ' + serverId))
         if (state === 'unset') clearGate(sessionId, serverId)
         else setGateState(sessionId, serverId, state)
         return { ok: true, sessionId: sessionId, serverId: serverId, state: state }
@@ -1431,7 +1431,7 @@ function runWindowsPowerShell(command, env) {
 
 harness.handle('netshell.input', function (args) {
       var s = sessions.get(args && args.id)
-      if (!s) return Promise.reject(new Error('会话不存在'))
+      if (!s) return Promise.reject(new Error('сессия не существует'))
       var data = args && args.data
       if (s.aiCommandActive) {
         if (data === '\u0003') {
@@ -1440,7 +1440,7 @@ harness.handle('netshell.input', function (args) {
           onInput(s, data)
           return waitWrites(s).then(function () { return { ok: true } })
         }
-        return Promise.reject(new Error('AI 正在当前终端执行命令；请等待完成或按 Ctrl+C 中断。'))
+        return Promise.reject(new Error('ИИ выполняет команду в текущем терминале; дождитесь завершения или нажмите Ctrl+C.'))
       }
       if (typeof data === 'string' && data.length > 0) s.lastHumanInputAt = Date.now()
       if (typeof data === 'string' && data.length > 0 && data.length <= 4096) {
@@ -1458,7 +1458,7 @@ harness.handle('netshell.input', function (args) {
       if (!s) {
         return Promise.resolve({
           status: 'closed', output: '', lossy: false, dropped: 0, nextCursor: 0,
-          events: [], pending: null, hint: null, closedReason: '会话不存在', gone: true,
+          events: [], pending: null, hint: null, closedReason: 'сессия не существует', gone: true,
           atPwPrompt: false, cols: COLS, rows: ROWS
         })
       }
@@ -1474,7 +1474,7 @@ harness.handle('netshell.input', function (args) {
 
     harness.handle('netshell.decide', function (args) {
       var s = sessions.get(args && args.id)
-      if (!s) return Promise.reject(new Error('会话不存在'))
+      if (!s) return Promise.reject(new Error('сессия не существует'))
       return decide(s, args.pendingId, args.action)
     })
 
@@ -1501,7 +1501,7 @@ harness.handle('netshell.input', function (args) {
     // ---- 动态模型工具 ----
     var serversTool = harness.defineTool({
       name: 'netshell_servers',
-      description: '列出 NetShell 远程终端中保存的所有服务器档案,返回每个服务器的 id、名称、主机、端口、用户名和权限等级。用 netshell_servers 得到 id,再传给 netshell_run。',
+      description: 'Показывает все сохранённые профили серверов в терминале NetShell: id, имя, хост, порт, имя пользователя и уровень прав. Получите id через netshell_servers и передайте его в netshell_run.',
       parameters: {},
       output: {
         schema: { type: 'json' },
@@ -1528,13 +1528,13 @@ harness.handle('netshell.input', function (args) {
 
     var runTool = harness.defineTool({
       name: 'netshell_run',
-      description: '仅当用户明确要求在指定远程服务器上执行命令时使用。本地终端命令(当前设备上的命令)不要使用本插件执行,必须使用 DSH 内置的本地终端工具。本机问题优先使用本地工具,不要根据“网络问题”或“服务异常”等模糊描述自行选择远程服务器。在指定服务器(NetShell 终端)上执行一条 shell 命令并返回输出。优先复用当前聊天窗口选中的终端 PTY，共享其 shell 账号、工作目录和环境变量;没有打开会话时会建立终端后执行。执行中可按 Ctrl+C 中断;多行命令需先保存为文件。当前模型会话首次使用服务器时,插件会先要求用户确认远程连接,确认前不会建立 SSH;用户可在终端面板左侧按会话启用或禁用服务器,被禁用时本工具会直接拒绝,不要改用其他方式绕过。支持权限控制:命中 deny 规则(如 rm -rf /)直接拦截;命中 ask 规则(如 rm -rf *)时,本工具会直接在对话窗口弹出原生确认卡并原地等待用户选择(执行一次 / 永久放行该命令 / 拒绝),无需你再调用 ask_user_question;仅当当前环境无法弹卡(子代理上下文或无界面)时,连接确认和危险命令确认都会安全拒绝,不会自动建连。用 netshell_servers 查询服务器 id 作为 server 参数。',
+      description: 'Используйте, только когда пользователь явно попросил выполнить команду на указанном удалённом сервере. Для локальных команд (на текущем устройстве) этот плагин не нужен: используйте встроенный инструмент локального терминала DSH. Локальные проблемы решайте локальными инструментами и не выбирайте удалённый сервер по расплывчатым формулировкам вроде «проблемы с сетью» или «сервис не работает». Выполняет одну shell-команду на указанном сервере (терминал NetShell) и возвращает вывод. По возможности переиспользует PTY терминала, выбранного в текущем чате, разделяя его аккаунт shell, рабочий каталог и переменные окружения; если сессия не открыта, создаёт терминал и выполняет команду. Во время выполнения можно прервать по Ctrl+C; многострочные команды сначала сохраняйте в файл. При первом использовании сервера в текущей сессии модели плагин сначала запросит подтверждение удалённого подключения и не установит SSH до подтверждения; пользователь может включать и отключать сервер для сессии в панели «Удалённый терминал» слева, и если сервер отключён, этот инструмент сразу откажет — не пытайтесь обойти это иначе. Поддерживается контроль прав: попадание под deny-правило (например, rm -rf /) блокируется сразу; при попадании под ask-правило (например, rm -rf *) инструмент сам показывает нативную карточку подтверждения в окне чата и ждёт выбора пользователя (Выполнить один раз / Всегда разрешать эту команду / Отклонить), вызывать ask_user_question не нужно; только если карточка недоступна (контекст субагента или отсутствие UI), подтверждение подключения и опасных команд безопасно отклоняется и соединение не устанавливается автоматически. Получите id сервера через netshell_servers и передайте в параметр server.',
       parameters: {
-        server: { type: 'string', description: '服务器 id,来自 netshell_servers 返回的 id 字段', required: true },
-        command: { type: 'string', description: '要在服务器上执行的 shell 命令', required: true },
-        timeoutMs: { type: 'integer', description: '等待命令输出结束的超时毫秒,默认 30000' },
-        confirmToken: { type: 'string', description: '仅弹卡不可用的回退路径使用:用户在「远程终端」面板裁决后,携此令牌重跑以兑现;正常弹卡路径无需传' },
-        choice: { type: 'string', description: '已废弃:授权以确认卡/面板的真实裁决为准,本参数被忽略' }
+        server: { type: 'string', description: 'id сервера из поля id, которое вернул netshell_servers', required: true },
+        command: { type: 'string', description: 'shell-команда для выполнения на сервере', required: true },
+        timeoutMs: { type: 'integer', description: 'таймаут ожидания вывода в миллисекундах, по умолчанию 30000' },
+        confirmToken: { type: 'string', description: 'Только для запасного пути, когда карточка недоступна: после решения пользователя в панели «Терминал» повторно запустите с этим токеном; в обычном пути с карточкой передавать не нужно' },
+        choice: { type: 'string', description: 'Устарело: авторизация определяется реальным решением в карточке/панели, этот параметр игнорируется' }
       },
       output: {
         schema: { type: 'json' },
