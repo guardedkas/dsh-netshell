@@ -32,8 +32,10 @@ const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 ok(!manifest.dependencies?.['@deepseek-ai/dsh-tools'], 'dsh-tools 不作为 profile runtime dependency 安装')
 ok(manifest.peerDependencies?.['@deepseek-ai/dsh-tools'] && manifest.peerDependenciesMeta?.['@deepseek-ai/dsh-tools']?.optional === true, 'dsh-tools 声明为 optional peer')
 
-// 依赖注入随宿版本变化:DSH 0.3 的 connection.admit 需要消费者注入
-// connection.authentication,0.2 没有该子服务。用假宿主包模拟两种版本。
+// 依赖注入随宿主版本变化:0.3 的 connection.admit 需要消费方注入
+// connection.authentication;0.4 的 timer 更名为 std:timer,
+// connection.authentication 也改为 cordis 关联键 connection:authentication。
+// 用假宿主包模拟各版本。
 function computeInjectForVersion(version) {
   const dir = join(tmpdir(), 'netshell-inject-' + version.replace(/[^a-z0-9]/gi, '-') + '-' + process.pid)
   const pkgRoot = join(dir, 'node_modules/@deepseek-ai/dsh')
@@ -55,14 +57,22 @@ function computeInjectForVersion(version) {
 }
 const inject02 = computeInjectForVersion('0.2.2-rc.1')
 const inject03 = computeInjectForVersion('0.3.0-rc.1')
+const inject04 = computeInjectForVersion('0.4.0-rc.1')
+const baseServices = ['subprocess', 'credentials', 'tools', 'webServer', 'connection']
+ok(baseServices.every(s => inject02.includes(s)) && inject02.includes('timer') && !inject02.includes('std:timer'), '0.2 宿主注入 timer,不含 std:timer')
 ok(!inject02.includes('connection.authentication'), '0.2 宿主不注入 connection.authentication')
 ok(inject03.includes('connection.authentication'), '0.3 宿主注入 connection.authentication 以满足 connection.admit')
 ok(inject03.includes('connection') && inject03.includes('webServer'), '0.3 注入列表仍包含基础服务')
+ok(inject03.includes('timer') && !inject03.includes('std:timer'), '0.3 宿主仍注入 timer')
+ok(inject04.includes('std:timer') && !inject04.includes('timer'), '0.4 宿主注入 std:timer 而不是 timer')
+ok(inject04.includes('connection:authentication') && !inject04.includes('connection.authentication'), '0.4 宿主注入 connection:authentication')
+ok(baseServices.every(s => inject04.includes(s)), '0.4 注入列表仍包含基础服务')
 
 // ── 宿主半区:装配 + RPC 路由挂到真实 http server ─────────────────────────
 const host = await import(pathToFileURL(join(root, 'lib/index.js')).href)
 ok(host.name === 'netshell', '宿主导出 name=netshell')
-ok(Array.isArray(host.inject) && ['subprocess', 'credentials', 'timer', 'tools', 'webServer', 'connection'].every(s => host.inject.includes(s)), '宿主 inject 覆盖所需服务')
+const hostTimerKeys = Array.isArray(host.inject) ? host.inject.filter(s => s === 'timer' || s === 'std:timer') : []
+ok(Array.isArray(host.inject) && baseServices.every(s => host.inject.includes(s)) && hostTimerKeys.length === 1, '宿主 inject 覆盖所需服务(按实际宿主版本取 timer/std:timer)')
 
 const fakeCredentials = {
   readRecord: async () => ({ kind: 'grant', payload: { version: 1, servers: [{ id: 'srv1', name: 'dev-box', host: '10.0.0.5', port: 22, user: 'deploy', auth: 'agent', level: 'guarded' }] } }),
