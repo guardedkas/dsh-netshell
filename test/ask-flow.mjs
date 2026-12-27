@@ -19,10 +19,11 @@ const record = {
   kind: 'grant',
   payload: { version: 1, servers: [{ id: 'srv1', name: 'dev-box', host: '10.0.0.5', port: 22, user: 'deploy', auth: 'agent', level: 'guarded', rules: [] }] },
 }
+let resolvedSecret = 'pw'
 const credentials = {
   readRecord: async () => record,
   describe: async (ref) => ({ ref, configured: false, source: 'stub', writable: true }),
-  resolve: async () => ({ value: 'pw' }),
+  resolve: async () => ({ value: resolvedSecret }),
   modifyRecord: async (_key, fn) => { const r = await fn(record); return r },
   set: async () => {}, unset: async () => {},
 }
@@ -76,6 +77,8 @@ function runMockShellLine(shell, command) {
   } else if (command.indexOf('cd ') === 0) {
     shell.cwd = command.slice(3) || shell.cwd
     output = ''
+  } else if (command === 'echo secret-test') {
+    output = 'DB_PASSWORD=TopSecretValue123\nAuthorization: Bearer abcdef1234567890\nexport API_TOKEN=xyzzy987654\nraw-value: Sup3rSecretPw\n-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEA1234567890\n-----END RSA PRIVATE KEY-----'
   }
   shell.stream.push((command ? command + '\r\n' : '') + (output ? output + '\r\n' : '') + shellPrompt(shell))
 }
@@ -523,6 +526,43 @@ record.payload.servers[0].auth = 'agent'
 delete record.payload.servers[0].keyPath
 record.payload.servers[0].auth = 'agent'
 terminalPlatform = 'posix'
+
+// ── E. 敏感路径 ask(只确认,不 deny)+ 模型输出脱敏 ──
+fakeUQ.mode = 'answer'
+fakeUQ.custom = undefined
+fakeUQ.holdConnection = false
+fakeUQ.answer = ['Отклонить']
+fakeUQ.connectionAnswer = 'Разрешить это подключение'
+const guardRequests = () => fakeUQ.requests.filter((x) => x.questions[0].id === 'netshell-guard').length
+const guardBefore = guardRequests()
+const secretWritesBefore = ptyWrites.length
+r = await run({ command: 'cat ~/.ssh/id_rsa' })
+ok(r.ok === false && r.blocked === true && guardRequests() === guardBefore + 1, 'E1: чтение приватного SSH-ключа → подтверждение')
+ok(fakeUQ.lastRequest && String(fakeUQ.lastRequest.questions[0].detail || '').includes('секрет'), 'E1: карточка указывает на чтение секрета')
+ok(!ptyWrites.slice(secretWritesBefore).join('').includes('id_rsa'), 'E1: без подтверждения команда не отправлена в PTY')
+const guardAfterDeny = guardRequests()
+fakeUQ.answer = ['Выполнить один раз']
+r = await run({ command: 'cat ~/.ssh/id_rsa.pub' })
+ok(r.ok === true && guardRequests() === guardAfterDeny, 'E2: публичный ключ .pub не требует подтверждения')
+fakeUQ.answer = ['Отклонить']
+for (const [j, command] of ['cat /etc/shadow', 'cat .env', 'printenv', 'env | sort', 'cat ~/.aws/credentials'].entries()) {
+  r = await run({ command })
+  ok(r.ok === false && r.blocked === true, `E3.${j}: секретный путь/env → подтверждение (${command})`)
+}
+fakeUQ.answer = ['Выполнить один раз']
+r = await run({ command: 'cat .env.example' })
+ok(r.ok === true, 'E4: .env.example не требует подтверждения')
+r = await run({ command: 'env FOO=1 echo hi' })
+ok(r.ok === true, 'E4: env-обёртка не считается чтением окружения')
+
+fakeUQ.answer = ['Выполнить один раз']
+resolvedSecret = 'Sup3rSecretPw'
+r = await run({ command: 'echo secret-test' })
+ok(r.ok === true && r.output.includes('DB_PASSWORD=***') && r.output.includes('Authorization: Bearer ***'), 'E5: password/token строки маскируются в выводе модели')
+ok(!r.output.includes('TopSecretValue123') && !r.output.includes('abcdef1234567890') && !r.output.includes('xyzzy987654'), 'E5: исходные значения не попадают в вывод модели')
+ok(!r.output.includes('Sup3rSecretPw') && r.output.includes('raw-value: ***'), 'E5: известный пароль сервера маскируется по точному значению')
+ok(!r.output.includes('BEGIN RSA PRIVATE KEY') && !r.output.includes('MIIEpAIBAAKCAQEA1234567890'), 'E5: блок приватного ключа маскируется целиком')
+resolvedSecret = 'pw'
 
 console.log(fail === 0 ? 'ASK-FLOW-OK' : `ASK-FLOW-FAILED (${fail} failures)`)
 if (fail > 0) process.exitCode = 1

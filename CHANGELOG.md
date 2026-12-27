@@ -2,6 +2,14 @@
 
 本项目的所有重要变更都记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/),版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。面向使用者的简明更新见 [UPDATES.zh.md](UPDATES.zh.md)。
 
+## [0.6.11-ru.3] - 2026-12-28
+
+### Форк (ru)
+
+- Guard: чтение секретных путей (`.env*`, приватные SSH-ключи `id_*`, `/etc/shadow`, `/proc/*/environ`, `.aws/credentials`, `.netrc`, `.pgpass`, `.p12/.pfx`, `/etc/ssl/private`, `env`/`printenv`) теперь требует подтверждения (`ask`), а не выполняется молча; публичные ключи `.pub` и `.env.example` не затрагиваются, `deny`-правила не изменены.
+- `netshell_run`: вывод перед передачей модели маскируется (`***`): известный пароль сервера из хранилища DSH, блоки приватных ключей, `Authorization: Bearer/Basic/Token`, `Bearer …`, логин:пароль в URL, строки вида `password=`, `token:`, `api_key=`, `secret=`. Человек в панели «Терминал» по-прежнему видит исходный вывод.
+- Тесты: `test/ask-flow.mjs` дополнен проверками ask-правил для секретных путей и маскирования вывода (15 новых проверок).
+
 ## [0.6.11-ru.2] - 2026-12-27
 
 ### Форк (ru)
