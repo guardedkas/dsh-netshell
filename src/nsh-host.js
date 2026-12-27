@@ -121,7 +121,9 @@ return {
   apply: function (ctx) {
     var subprocess = ctx.subprocess
     var credentials = ctx.credentials
-    var timer = ctx.timer
+    // DSH 0.4 把 timer 服务改名为 std:timer(cordis-std-timer):声明 inject:['std:timer']
+    // 后按 ctx.std.timer 访问。0.3 及以前仍是注入在 ctx.timer 上的同名服务。
+    var timer = (ctx.std && ctx.std.timer) || ctx.timer
     var connection = ctx.connection
     var NL = String.fromCharCode(10)
     var sessions = new Map()

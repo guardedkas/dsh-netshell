@@ -2,6 +2,12 @@
 
 本项目的所有重要变更都记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/),版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。面向使用者的简明更新见 [UPDATES.zh.md](UPDATES.zh.md)。
 
+## [0.6.11-ru.2] - 2026-12-27
+
+### Форк (ru)
+
+- Совместимость с DSH 0.4.0-rc.1: peer-диапазоны `@deepseek-ai/dsh` и `@deepseek-ai/dsh-tools` дополнены `^0.4.0-rc.1`; хост-обёртка на 0.4 инжектит `std:timer` (вместо `timer`) и `connection:authentication` (вместо `connection.authentication`), исходник читает `ctx.std.timer` с откатом на `ctx.timer`.
+
 ## [0.6.11-ru.1] - 2026-12-18
 
 ### Форк (ru)

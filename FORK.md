@@ -48,6 +48,11 @@ node test/poll-rpc.mjs
 
 MIT, как и апстрим. Атрибуция — xgone.
 
+## 0.6.11-ru.2 (27.12.2026)
+
+- Совместимость с DSH 0.4.0-rc.1: peer-диапазоны `@deepseek-ai/dsh` и `@deepseek-ai/dsh-tools` дополнены `^0.4.0-rc.1`; хост-обёртка `lib/index.js` на 0.4 инжектит `std:timer` и `connection:authentication` (на 0.3 — `timer` и `connection.authentication`, на 0.2 — только `timer`), `src/nsh-host.js` берёт `ctx.std.timer` с откатом на `ctx.timer`.
+- База — та же `v0.6.11` (`fb60388`), код апстрима не менялся; только перечисленные правки форка.
+
 ## 0.6.11-ru.1 (18.12.2026)
 
 - База: `v0.6.11` (`fb60388`). Поддержка DSH 0.3.0-rc.1 (`connection.authentication`, метаданные `host` у инструментов, peer `^0.2.1-rc.2 || ^0.3.0-rc.1`).
